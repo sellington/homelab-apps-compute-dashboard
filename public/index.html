@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compute Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- SVG Gauges Used -->
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="brand">
+                <h1>Compute</h1>
+            </div>
+            <div class="status">
+                <span id="refresh-indicator" class="badge">Live</span>
+            </div>
+        </header>
+
+        <main id="dashboard-grid">
+            <!-- Cards injected here -->
+            <div class="loading" style="grid-column: 1/-1; text-align: center; color: #8b949e;">Connecting to hosts...
+            </div>
+        </main>
+
+        <footer>
+            <p>Sellingtron Lab Infrastructure</p>
+        </footer>
+    </div>
+
+    <!-- Template for Host Card -->
+    <template id="card-template">
+        <div class="compute-card">
+            <div class="card-header">
+                <div class="host-info">
+                    <h2 class="host-label">Hostname</h2>
+                    <span class="host-type badge">Type</span>
+                </div>
+            </div>
+
+            <div class="overall-wrapper">
+                <div class="overall-gauge-container">
+                    <!-- SVG injected here -->
+                    <div class="gauge-value">0%</div>
+                    <div class="gauge-label">Total Load</div>
+                </div>
+            </div>
+
+            <div class="model-name"></div>
+
+            <div class="cores-container" style="display: none;">
+                <div class="cores-grid">
+                    <!-- Core items injected here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+services:
+  compute-dashboard:
+    build: .
+    container_name: compute-dashboard
+    restart: unless-stopped
+    volumes:
+      - ./keys:/app/keys:ro
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.compute-dashboard.rule=Host(`compute.lab.sellingtron.com`)"
+      - "traefik.http.routers.compute-dashboard.entrypoints=websecure"
+      - "traefik.http.routers.compute-dashboard.tls.certresolver=letsencrypt"
+
+networks:
+  traefik:
+    external: true

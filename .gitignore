@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.db
+*.sqlite
+*.log
+.env
+keys/
+certs/
+credentials/
